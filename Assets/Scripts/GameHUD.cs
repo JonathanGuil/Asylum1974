@@ -82,6 +82,7 @@ public class GameHUD : MonoBehaviour
         recordContentText.text = texto;
         recordPanel.SetActive(true);
         reading = true;
+        Narration.Play(Narration.RecordClip(texto));
 
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
@@ -95,6 +96,7 @@ public class GameHUD : MonoBehaviour
     {
         if (recordPanel != null) recordPanel.SetActive(false);
         reading = false;
+        Narration.Stop();
         ClosedFrame = Time.frameCount;
 
         Time.timeScale = 1f;

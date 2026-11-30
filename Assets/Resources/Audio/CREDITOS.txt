@@ -10,3 +10,5 @@ Gerador: "Generator loop", YCbCr, CC0
 Trilha: "Abandoned Passages", congusbongus, CC0
 Vidro: "Glass Break", Till Behrend, CC0
 Portas: "Door Open, Door Close Set", qubodup, CC0
+
+Narracao: vozes geradas com ElevenLabs (elevenlabs.io), vozes "Mark" e "Moutella"

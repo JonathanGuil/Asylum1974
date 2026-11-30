@@ -480,14 +480,16 @@ public class GameFlow : MonoBehaviour
         introTitle.text = "KARLHEINZ ASYLUM, 1974";
         introText.text = "Você acorda no chão frio do saguão.\nNão lembra como chegou aqui.\n\nA porta principal está trancada.\nEm algum lugar, algo se arrasta pelos corredores.";
         introPanel.SetActive(true);
+        Narration.Play("N01_intro");
         yield return null;
-        yield return WaitOrSkip(10f);
+        yield return WaitOrSkip(11.5f);
 
         fade.gameObject.SetActive(true);
         SetFade(1f);
         StartGame();
         yield return Fade(1f, 0f, 1.5f);
         ShowMessage("Encontre os prontuários.", 4f);
+        Narration.Play("N02_objetivo");
     }
 
     // Espera o tempo acabar ou o jogador pular
@@ -518,8 +520,9 @@ public class GameFlow : MonoBehaviour
         introTitle.text = "FASE 2";
         introText.text = "Os prontuários contam o que aconteceu, mas não abrem a porta.\n\nSó o choque fazia a criatura recuar, e o gerador está sem fusíveis.\nEncontre os " + totalFuses + " fusíveis espalhados pelo prédio.";
         introPanel.SetActive(true);
+        Narration.Play("N09_fase2");
         yield return null;
-        yield return WaitOrSkip(8f);
+        yield return WaitOrSkip(10.5f);
 
         EnterPhase2();
         StartGame();
@@ -583,7 +586,9 @@ public class GameFlow : MonoBehaviour
         {
             step = Step.Generator;
             ShowMessage("Todos os fusíveis encontrados. Agora o gerador.", 4f);
+            Narration.Play("N11_ultimo_fusivel");
         }
+        else if (phase == 2) Narration.Play("N10_fusivel");
         UpdateObjective();
     }
 
@@ -594,11 +599,13 @@ public class GameFlow : MonoBehaviour
         if (phase != 2)
         {
             ShowMessage("O gerador está sem fusíveis.", 3f);
+            Narration.Play("N12_faltam_fusiveis");
             return;
         }
         if (step == Step.Fuses)
         {
             ShowMessage("Faltam fusíveis: " + fusesCollected + "/" + totalFuses, 3f);
+            Narration.Play("N12_faltam_fusiveis");
             return;
         }
 
@@ -610,6 +617,7 @@ public class GameFlow : MonoBehaviour
             step = Step.Trap;
             if (enemy != null) enemy.SetHuntLevel(2);
             ShowMessage("Gerador ligado. Alguma coisa ouviu o barulho.", 4f);
+            Narration.Play("N13_gerador_ligado");
             UpdateObjective();
         }
     }
@@ -621,6 +629,7 @@ public class GameFlow : MonoBehaviour
         if (phase == 2 && step == Step.Trap) return true;
         if (phase == 2 && step > Step.Trap) return false;
         ShowMessage("Sem energia. O gerador está desligado.", 3f);
+        Narration.Play("N14_sem_energia");
         return false;
     }
 
@@ -629,6 +638,7 @@ public class GameFlow : MonoBehaviour
     {
         if (step > Step.Trap) return;
         step = Step.Key;
+        Narration.Play("N16_criatura_morta", 1.5f);
 
         if (sfx != null && screamClip != null)
         {
@@ -665,6 +675,7 @@ public class GameFlow : MonoBehaviour
         hasKey = true;
         step = Step.Exit;
         ShowMessage("Você pegou a chave da porta principal.", 4f);
+        Narration.Play("N17_chave");
         UpdateObjective();
     }
 
@@ -675,8 +686,10 @@ public class GameFlow : MonoBehaviour
         if (!hasKey)
         {
             ShowMessage(phase == 2 ? "Trancada. Preciso da chave." : "Trancada.", 3f);
+            Narration.Play(phase == 2 ? "N18_sem_chave" : "N04_trancada");
             return;
         }
+        Narration.Play("N19_final");
         StartCoroutine(EndSequence("VOCÊ ESCAPOU", "A chave gira e a porta principal se abre.\nO que restou de Emil Brandt ficou para trás, no Karlheinz Asylum."));
     }
 
@@ -738,6 +751,7 @@ public class GameFlow : MonoBehaviour
 
     IEnumerator DeathSequence(EnemyAI enemy)
     {
+        Narration.Play("N08_morte");
         // Camera vira para a criatura
         if (cam != null && enemy != null)
         {

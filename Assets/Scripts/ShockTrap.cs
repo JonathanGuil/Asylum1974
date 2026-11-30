@@ -246,6 +246,7 @@ public class ShockTrap : Interactable
         if (!killed)
         {
             if (GameFlow.Instance != null) GameFlow.Instance.ShowMessage("A criatura não estava na sala. Recarregando...", 3f);
+            Narration.Play("N15_errou");
             yield return new WaitForSeconds(cooldown);
         }
         busy = false;

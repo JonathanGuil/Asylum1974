@@ -151,6 +151,7 @@ public class EnemyAI : MonoBehaviour
     void GiveUp(float rest)
     {
         state = State.Patrol;
+        Narration.Lost();
         agent.speed = PatrolSpeed();
         waitUntil = -1f;
         noPathTime = 0f;
@@ -256,6 +257,7 @@ public class EnemyAI : MonoBehaviour
     {
         if (player == null) return;
         state = State.Chase;
+        Narration.Chase();
         agent.speed = huntLevel >= 2 ? huntSpeed : runSpeed;
         lastSeenTime = Time.time;
         lastSeenPos = player.position;

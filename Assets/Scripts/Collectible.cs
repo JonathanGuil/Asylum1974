@@ -22,6 +22,7 @@ public class Collectible : MonoBehaviour
                 Flashlight f = (GameHUD.Instance != null) ? GameHUD.Instance.flashlight : null;
                 if (f == null) f = Object.FindFirstObjectByType<Flashlight>();
                 if (f != null) f.RecarregarBateria(cargaBateria);
+                Narration.PlayOnce("N03_pilha");
                 break;
 
             case Tipo.Prontuario:
