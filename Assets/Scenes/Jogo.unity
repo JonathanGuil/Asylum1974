@@ -294,7 +294,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Flashlight
   toggleKey: 102
   startsOn: 1
-  useBattery: 0
+  useBattery: 1
   maxBattery: 100
   currentBattery: 100
   drainPerSecond: 1
